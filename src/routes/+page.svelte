@@ -34,7 +34,7 @@
       <a class="btn ghost" href="/login">Sign in</a>
     </div>
     <div class="cta small">
-      <a href="/vendor/register">Become a vendor</a><span>·</span><a href="/rider/dashboard">Ride with us</a>
+      <a href="/vendor/register">Become a vendor</a><span>·</span><a href="/rider/register">Ride with us</a>
     </div>
   </section>
 </div>

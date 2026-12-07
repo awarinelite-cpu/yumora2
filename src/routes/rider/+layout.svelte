@@ -2,7 +2,7 @@
   import {onMount} from 'svelte'; import {goto} from '$app/navigation'; import {page} from '$app/state';
   import {authStore} from '$lib/stores/auth.svelte';
   let {children} = $props();
-  const need = $derived(page.url.pathname.startsWith('/admin') ? ['admin'] : page.url.pathname.startsWith('/rider') ? ['rider','admin'] : page.url.pathname==='/vendor/register' ? null : ['vendor','admin']);
+  const need = $derived(page.url.pathname.startsWith('/admin') ? ['admin'] : (page.url.pathname==='/rider/register') ? null : page.url.pathname.startsWith('/rider') ? ['rider','admin'] : (page.url.pathname==='/vendor/register' || page.url.pathname==='/rider/register') ? null : ['vendor','admin']);
   const allowed = $derived(authStore.ready && !!authStore.user && (need===null || need.includes(authStore.role)));
   onMount(()=>{const t=setInterval(()=>{ if(!authStore.ready)return; clearInterval(t); if(!authStore.user) goto('/login?next='+encodeURIComponent(page.url.pathname)); },100);return()=>clearInterval(t);});
 </script>

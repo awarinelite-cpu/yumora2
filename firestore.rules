@@ -28,6 +28,14 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    match /riders/{riderId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.ownerId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
     match /foodItems/{foodId} {
       allow read: if resource.data.isAvailable == true || isAdmin()
         || (signedIn() && resource.data.ownerId == request.auth.uid);
