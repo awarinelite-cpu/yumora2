@@ -98,7 +98,7 @@ h1,h2,h3,p { margin-top: 0; }
 .become-vendor div:nth-child(2) { flex: 1; }
 .become-vendor strong { font: 700 12px Manrope; }
 .become-vendor p { margin: 3px 0 0; color: #85736a; font-size: 10px; }
-.become-vendor button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 10px; color: white; background: var(--green); }
+.become-vendor button,.become-vendor > a { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 10px; color: white; background: var(--green); }
 .bottom-nav { position: fixed; z-index: 10; bottom: 0; left: 0; right: 0; display: flex; justify-content: center; gap: min(8vw,80px); padding: 10px 20px max(12px,env(safe-area-inset-bottom)); background: #fffdfaf2; border-top: 1px solid #eee8e1; backdrop-filter: blur(15px); }
 .bottom-nav button { position: relative; display: grid; justify-items: center; gap: 4px; min-width: 48px; border: 0; background: none; color: #9a938b; }
 .bottom-nav button.current { color: var(--green); }

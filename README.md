@@ -87,3 +87,21 @@ Do not put payment secret keys in `PUBLIC_` variables. Payment initiation and ve
 ## Repository
 
 https://github.com/awarinelite-cpu/YUMORA
+
+## Additional customer and vendor pages
+
+The starter now includes these mobile-first routes:
+
+- `/explore` — searchable meal discovery and category filters
+- `/restaurant/mama-t` — restaurant storefront and menu
+- `/food/jollof` — meal detail, quantity and special instructions
+- `/cart` — basket quantity controls and order summary
+- `/checkout` — delivery, fulfilment and payment selection (demo only)
+- `/orders/demo` — order progress and rider details (demo only)
+- `/saved` — saved-meal collection layout
+- `/profile` — customer profile, settings and support links
+- `/vendor/register` — vendor application form and approval notice
+- `/vendor/dashboard` — vendor metrics, recent orders and sales chart
+- `/vendor/orders` — vendor order queue with demo status actions
+
+These pages use sample data and local demo interactions. Authentication, live cart persistence, real payment processing, Firebase writes, rider GPS tracking, vendor verification, and admin approval still need backend integration before production use.

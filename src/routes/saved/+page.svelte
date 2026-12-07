@@ -1,0 +1,7 @@
+<script lang="ts">
+ import PageShell from '$lib/components/PageShell.svelte'; import {foodItems} from '$lib/data/demo'; import {Heart,Star,Plus} from 'lucide-svelte'; const money=(n:number)=>`₦${n.toLocaleString('en-NG')}`;
+</script>
+<PageShell title="Saved meals" active="Saved"><div class="eyebrow">YOUR LITTLE FOOD COLLECTION</div><h1>Saved <em>for later.</em></h1><p class="muted">All the meals you’ve had your eye on, in one place.</p><div class="food-grid">{#each foodItems as f}<article class="food-card"><a href="/food/{f.id}"><div class="food-image-wrap"><img class="food-image" src={f.image} alt={f.name}/><span class="saved"><Heart size={15} fill="currentColor"/></span></div></a><div class="food-info"><div class="food-title-row"><h3>{f.name}</h3><span class="rating"><Star size={12} fill="currentColor"/>{f.rating}</span></div><p>{f.vendorName}</p><div class="food-meta"><strong>{money(f.price)}</strong><a class="add-button" href="/cart"><Plus size={16}/></a></div></div></article>{/each}</div></PageShell>
+<style>
+h1{font:800 31px Manrope;letter-spacing:-1px;margin:0}h1 em{font-style:normal;color:var(--orange)}.muted{font-size:12px;color:var(--muted);margin-bottom:22px}.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.saved{position:absolute;right:10px;top:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:white;color:#df6759}@media(max-width:700px){.food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

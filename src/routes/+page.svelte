@@ -33,7 +33,7 @@
       <span>yumora<span class="brand-dot">.</span></span>
     </a>
     <div class="top-actions">
-      <button class="icon-button notification" aria-label="Notifications"><Bell size={19}/><i></i></button>
+      <a class="icon-button notification" href="/orders/demo" aria-label="Notifications"><Bell size={19}/><i></i></a><a class="icon-button" href="/cart" aria-label="Your basket"><ShoppingBag size={19}/></a>
       <button class="avatar" aria-label="Your profile">D</button>
     </div>
   </header>
@@ -137,16 +137,16 @@
     <section class="become-vendor">
       <div class="vendor-icon"><Bike size={22}/></div>
       <div><strong>Have a food business?</strong><p>Bring your flavour to Yumora.</p></div>
-      <button aria-label="Learn about selling on Yumora"><ArrowRight size={19}/></button>
+      <a href="/vendor/register" aria-label="Learn about selling on Yumora"><ArrowRight size={19}/></a>
     </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    {#each [{name:'Home',icon:Home},{name:'Explore',icon:Compass},{name:'Orders',icon:ClipboardList},{name:'Saved',icon:Heart},{name:'Profile',icon:UserRound}] as tab}
-      <button class:current={activeTab === tab.name} onclick={() => activeTab = tab.name}>
+    {#each [{name:'Home',icon:Home,href:'/'},{name:'Explore',icon:Compass,href:'/explore'},{name:'Orders',icon:ClipboardList,href:'/orders/demo'},{name:'Saved',icon:Heart,href:'/saved'},{name:'Profile',icon:UserRound,href:'/profile'}] as tab}
+      <a class:current={tab.name === 'Home'} href={tab.href}>
         <span class="nav-icon"><tab.icon size={20}/>{#if tab.name === 'Orders' && cartCount}<i>{cartCount}</i>{/if}</span>
         <small>{tab.name}</small>
-      </button>
+      </a>
     {/each}
   </nav>
 </div>
