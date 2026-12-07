@@ -5,23 +5,25 @@ import { getAnalytics, isSupported } from 'firebase/analytics';
 import { browser } from '$app/environment';
 import { env } from '$env/dynamic/public';
 
-// Firebase web config is public by design (it ships to every browser).
-// Env vars override these defaults if set. Access is protected by firestore.rules.
+// Firebase config comes only from environment variables (set them in Vercel).
+// Placeholder keeps build/SSR from crashing if they are missing; Firebase calls then fail.
+const missing = !env.PUBLIC_FIREBASE_API_KEY || !env.PUBLIC_FIREBASE_PROJECT_ID;
+if (missing && browser) console.error('Yumora: PUBLIC_FIREBASE_* environment variables are not set.');
 const config = {
-  apiKey: env.PUBLIC_FIREBASE_API_KEY || 'AIzaSyDRnUssa4Kzo6qZwCJYFw8V_UhmctHddBw',
-  authDomain: env.PUBLIC_FIREBASE_AUTH_DOMAIN || 'yumora-fe947.firebaseapp.com',
-  projectId: env.PUBLIC_FIREBASE_PROJECT_ID || 'yumora-fe947',
-  storageBucket: env.PUBLIC_FIREBASE_STORAGE_BUCKET || 'yumora-fe947.firebasestorage.app',
-  messagingSenderId: env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID || '125715553776',
-  appId: env.PUBLIC_FIREBASE_APP_ID || '1:125715553776:web:0594b37f6edba61da71135',
-  measurementId: env.PUBLIC_FIREBASE_MEASUREMENT_ID || 'G-QTBPSYSHY5'
+  apiKey: env.PUBLIC_FIREBASE_API_KEY || 'missing-env',
+  authDomain: env.PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: env.PUBLIC_FIREBASE_PROJECT_ID || 'missing-env',
+  storageBucket: env.PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: env.PUBLIC_FIREBASE_APP_ID,
+  measurementId: env.PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
 const app: FirebaseApp = getApps().length ? getApps()[0] : initializeApp(config);
 const auth: Auth = getAuth(app);
 const db: Firestore = getFirestore(app);
 
-if (browser) {
+if (browser && !missing) {
   isSupported().then((ok) => ok && getAnalytics(app)).catch(() => {});
 }
 
