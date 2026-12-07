@@ -105,3 +105,14 @@ The starter now includes these mobile-first routes:
 - `/vendor/orders` — vendor order queue with demo status actions
 
 These pages use sample data and local demo interactions. Authentication, live cart persistence, real payment processing, Firebase writes, rider GPS tracking, vendor verification, and admin approval still need backend integration before production use.
+
+
+## Additional demo routes added
+
+- `/auth` — customer sign-in / account creation presentation
+- `/notifications` and `/help` — customer support and updates
+- `/vendor/menu` and `/vendor/profile` — vendor catalogue and profile management
+- `/rider/dashboard`, `/rider/tasks`, `/rider/earnings` — rider experience
+- `/admin/dashboard`, `/admin/vendors`, `/admin/orders`, `/admin/customers` — admin operations console
+
+These screens use local demonstration data and client-side state. They are UI scaffolding, not production workflows. Connect Firebase Auth, Firestore, Cloud Functions, payment webhooks, Maps and role-based access before handling real users, orders, funds or identity documents.
