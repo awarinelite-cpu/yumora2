@@ -38,8 +38,8 @@
 
   function confirm() {
     location.set(selected);
-    const n = page.url.searchParams.get('next') || '/';
-    goto(n.startsWith('/') && !n.startsWith('//') ? n : '/');
+    const n = page.url.searchParams.get('next') || '/home';
+    goto(n.startsWith('/') && !n.startsWith('//') ? n : '/home');
   }
 </script>
 <svelte:head><title>Select delivery location · Yumora</title></svelte:head>

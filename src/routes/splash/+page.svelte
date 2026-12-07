@@ -4,7 +4,7 @@
   import Logo from '$lib/components/Logo.svelte';
   onMount(() => {
     const seen = (() => { try { return localStorage.getItem('yumora-onboarded') === '1'; } catch { return false; } })();
-    const t = setTimeout(() => goto(seen ? '/' : '/onboarding', { replaceState: true }), 2200);
+    const t = setTimeout(() => goto(seen ? '/home' : '/onboarding', { replaceState: true }), 2200);
     return () => clearTimeout(t);
   });
 </script>

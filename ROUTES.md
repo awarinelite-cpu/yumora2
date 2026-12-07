@@ -1,7 +1,9 @@
 # Yumora route guide
 
 ## Customer
-- `/` Home
+- `/` Landing page (marketing overview of every screen)
+- `/home` Customer home
+- `/splash`, `/onboarding`, `/login`, `/register`, `/location` Entry flow
 - `/explore` Explore
 - `/restaurant/[slug]` Restaurant
 - `/food/[slug]` Food detail

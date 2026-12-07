@@ -7,7 +7,7 @@
   import { authStore, authMessage } from '$lib/stores/auth.svelte';
   let email = $state(''); let password = $state(''); let show = $state(false);
   let notice = $state(''); let ok = $state(false); let busy = $state(false);
-  const next = () => { const n = page.url.searchParams.get('next') || '/'; return n.startsWith('/') && !n.startsWith('//') ? n : '/'; };
+  const next = () => { const n = page.url.searchParams.get('next') || '/home'; return n.startsWith('/') && !n.startsWith('//') ? n : '/home'; };
   async function run(fn: () => Promise<void>) {
     notice = ''; ok = false; busy = true;
     try { await fn(); goto(next()); } catch (e) { notice = authMessage(e); }
