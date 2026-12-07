@@ -5,8 +5,15 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    // Admin = custom claim OR role "admin" on the user's own document.
+    // Users cannot grant themselves this role (see /users rules), so it can
+    // only be set by editing the document in Firebase Console.
     function isAdmin() {
-      return signedIn() && request.auth.token.admin == true;
+      return signedIn() && (
+        request.auth.token.admin == true
+        || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
     }
 
     match /foodCategories/{categoryId} {

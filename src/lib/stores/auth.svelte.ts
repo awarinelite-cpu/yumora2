@@ -26,7 +26,7 @@ class AuthStore {
           else {
             const snap = await getDoc(doc(db, 'users', u.uid));
             const r = snap.exists() ? snap.data().role : null;
-            if (r === 'vendor' || r === 'rider') this.role = r;
+            if (r === 'vendor' || r === 'rider' || r === 'admin') this.role = r;
           }
         } catch { /* keep customer */ }
       }
