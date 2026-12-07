@@ -1,11 +1,19 @@
 <script lang="ts">
   import { Search, MapPin, Bell, ChevronDown, ArrowRight, Star, Clock3, Heart, ShoppingBag, Home, Compass, ClipboardList, UserRound, SlidersHorizontal, Plus, Menu, BadgeCheck, Bike } from 'lucide-svelte';
-  import { categories, foodItems, vendors } from '$lib/data/demo';
+  import { onMount } from 'svelte';
+  import { getCatalog } from '$lib/data/catalog';
+  import { categories as demoCats, foodItems as demoFoods, vendors as demoVendors } from '$lib/data/demo';
+  import { cart } from '$lib/stores/cart.svelte';
+  import { authStore } from '$lib/stores/auth.svelte';
+
+  let categories = $state(demoCats);
+  let foodItems = $state(demoFoods);
+  let vendors = $state(demoVendors);
+  onMount(async () => { const c = await getCatalog(); categories = c.categories; foodItems = c.foods; vendors = c.vendors; });
 
   let searchTerm = $state('');
   let selectedCategory = $state('All');
   let saved = $state<string[]>([]);
-  let cartCount = $state(0);
   let activeTab = $state('Home');
 
   const filteredFoods = $derived(foodItems.filter((food) => {
@@ -33,8 +41,8 @@
       <span>yumora<span class="brand-dot">.</span></span>
     </a>
     <div class="top-actions">
-      <a class="icon-button notification" href="/orders/demo" aria-label="Notifications"><Bell size={19}/><i></i></a><a class="icon-button" href="/cart" aria-label="Your basket"><ShoppingBag size={19}/></a>
-      <button class="avatar" aria-label="Your profile">D</button>
+      <a class="icon-button notification" href="/notifications" aria-label="Notifications"><Bell size={19}/><i></i></a><a class="icon-button" href="/cart" aria-label="Your basket"><ShoppingBag size={19}/></a>
+      <a class="avatar" href={authStore.user?'/profile':'/auth'} aria-label={authStore.user?'Your profile':'Sign in'}>{authStore.initial}</a>
     </div>
   </header>
 
@@ -104,7 +112,7 @@
                 <div class="food-title-row"><h3>{food.name}</h3><span class="rating"><Star size={13} fill="currentColor"/>{food.rating}</span></div>
                 <p>{food.vendorName}</p>
                 <div class="food-meta"><strong>{money(food.price)}</strong><span><Clock3 size={13}/>{food.prepMinutes} min</span></div>
-                <button class="add-button" aria-label="Add {food.name} to basket" onclick={() => cartCount += 1}><Plus size={17}/></button>
+                <button class="add-button" aria-label="Add {food.name} to basket" onclick={() => cart.add({ id: food.id, name: food.name, price: food.price, image: food.image, vendorName: food.vendorName })}><Plus size={17}/></button>
               </div>
             </article>
           {/each}
@@ -142,9 +150,9 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    {#each [{name:'Home',icon:Home,href:'/'},{name:'Explore',icon:Compass,href:'/explore'},{name:'Orders',icon:ClipboardList,href:'/orders/demo'},{name:'Saved',icon:Heart,href:'/saved'},{name:'Profile',icon:UserRound,href:'/profile'}] as tab}
+    {#each [{name:'Home',icon:Home,href:'/'},{name:'Explore',icon:Compass,href:'/explore'},{name:'Orders',icon:ClipboardList,href:'/orders'},{name:'Saved',icon:Heart,href:'/saved'},{name:'Profile',icon:UserRound,href:'/profile'}] as tab}
       <a class:current={tab.name === 'Home'} href={tab.href}>
-        <span class="nav-icon"><tab.icon size={20}/>{#if tab.name === 'Orders' && cartCount}<i>{cartCount}</i>{/if}</span>
+        <span class="nav-icon"><tab.icon size={20}/>{#if tab.name === 'Orders' && cart.count}<i>{cart.count}</i>{/if}</span>
         <small>{tab.name}</small>
       </a>
     {/each}

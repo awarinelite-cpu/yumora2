@@ -29,7 +29,8 @@ service cloud.firestore {
     }
 
     match /foodItems/{foodId} {
-      allow read: if resource.data.isAvailable == true || isAdmin();
+      allow read: if resource.data.isAvailable == true || isAdmin()
+        || (signedIn() && resource.data.ownerId == request.auth.uid);
       allow create: if signedIn()
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.isPublished == false;
@@ -39,13 +40,32 @@ service cloud.firestore {
 
     match /users/{userId} {
       allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
-      allow create: if signedIn() && request.auth.uid == userId;
-      allow update: if signedIn() && (request.auth.uid == userId || isAdmin());
+      // New accounts are always customers; roles are granted by an admin only.
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.role == 'customer';
+      allow update: if isAdmin()
+        || (signedIn() && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role);
       allow delete: if isAdmin();
     }
 
-    // Orders, payments, payouts and delivery records are intentionally
-    // denied until their server-validated rules and Cloud Functions exist.
+    // Customers can create and read their own orders. Status, payment and
+    // pricing changes are admin-only until Cloud Functions validate totals
+    // and confirm real payments. Client-submitted totals are NOT trusted yet.
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.customerId == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.paymentStatus == 'unpaid'
+        && request.resource.data.items is list
+        && request.resource.data.items.size() > 0
+        && request.resource.data.items.size() <= 50;
+      allow update, delete: if isAdmin();
+    }
+
+    // Payments, payouts and delivery records stay denied until server-side
+    // rules and Cloud Functions exist.
     match /{document=**} {
       allow read, write: if false;
     }
