@@ -5,6 +5,7 @@
   import { categories as demoCats, foodItems as demoFoods, vendors as demoVendors } from '$lib/data/demo';
   import { cart } from '$lib/stores/cart.svelte';
   import { authStore } from '$lib/stores/auth.svelte';
+  import { location } from '$lib/stores/location.svelte';
 
   let categories = $state(demoCats);
   let foodItems = $state(demoFoods);
@@ -49,7 +50,7 @@
   <main>
     <section class="location-row">
       <div class="location-icon"><MapPin size={17}/></div>
-      <div class="location-copy"><span>Delivering to</span><strong>Lekki Phase 1, Lagos <ChevronDown size={14}/></strong></div>
+      <a class="location-copy" href="/location" aria-label="Change delivery location"><span>Delivering to</span><strong>{location.short} <ChevronDown size={14}/></strong></a>
       <span class="open-pill"><i></i> Delivering now</span>
     </section>
 
