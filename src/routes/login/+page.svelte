@@ -35,7 +35,7 @@
   <button class="primary" disabled={busy || !email || !password} onclick={submit}>{busy ? 'Please wait…' : 'Sign In'}</button>
   {#if notice}<p class="notice" class:ok role="alert">{notice}</p>{/if}
   <SocialButtons {busy} onGoogle={() => run(() => authStore.google())} />
-  <p class="switch">Don’t have an account? <a href="/register{page.url.search}">Sign Up</a></p>
+  <div class="switch"><span>Don’t have an account?</span><a class="signup" href="/register{page.url.search}">Create an account</a></div>
 </main>
 <style>
   main{min-height:100vh;max-width:440px;margin:0 auto;padding:44px 26px 30px;background:#fffdf9;display:flex;flex-direction:column}
@@ -46,5 +46,5 @@
   .forgot{align-self:flex-end;border:0;background:none;color:var(--orange);font-size:12px;font-weight:700;margin:2px 0 14px}
   .primary{border:0;border-radius:13px;background:var(--orange);color:#fff;padding:15px;font:800 15px Manrope}.primary:disabled{opacity:.55}
   .notice{background:#fff0e8;color:#9b4a1e;padding:10px 12px;border-radius:10px;font-size:12px;margin:12px 0 0}.notice.ok{background:#eaf4ec;color:var(--green)}
-  .switch{text-align:center;font-size:13px;color:#605a54;margin:auto 0 0;padding-top:26px}.switch a{color:var(--orange);font-weight:800}
+  .switch{display:grid;gap:10px;text-align:center;font-size:13px;color:#605a54;margin:26px 0 0}.signup{display:block;border:2px solid var(--orange);border-radius:13px;padding:13px;color:var(--orange);font:800 14px Manrope}
 </style>

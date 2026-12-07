@@ -31,6 +31,7 @@
     <p>Order from restaurants, home cooks and bakeries near you, with fast delivery and secure payments.</p>
     <div class="cta">
       <a class="btn primary" href="/splash">Get started <ArrowRight size={17} /></a>
+      <a class="btn ghost" href="/register">Create account</a>
       <a class="btn ghost" href="/login">Sign in</a>
     </div>
     <div class="cta small">
