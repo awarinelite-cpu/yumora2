@@ -5,7 +5,7 @@
  let method=$state('Cash on delivery'); let delivery=$state('Deliver to me'); let address=$state(''); let note=$state(''); let busy=$state(false); let error=$state('');
  async function place(){
   error='';
-  if(!authStore.user){goto('/auth?next=/checkout');return;}
+  if(!authStore.user){goto('/login?next=/checkout');return;}
   if(delivery==='Deliver to me'&&address.trim().length<5){error='Enter your delivery address.';return;}
   busy=true;
   try{

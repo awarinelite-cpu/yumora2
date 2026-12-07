@@ -42,7 +42,7 @@
     </a>
     <div class="top-actions">
       <a class="icon-button notification" href="/notifications" aria-label="Notifications"><Bell size={19}/><i></i></a><a class="icon-button" href="/cart" aria-label="Your basket"><ShoppingBag size={19}/></a>
-      <a class="avatar" href={authStore.user?'/profile':'/auth'} aria-label={authStore.user?'Your profile':'Sign in'}>{authStore.initial}</a>
+      <a class="avatar" href={authStore.user?'/profile':'/login'} aria-label={authStore.user?'Your profile':'Sign in'}>{authStore.initial}</a>
     </div>
   </header>
 

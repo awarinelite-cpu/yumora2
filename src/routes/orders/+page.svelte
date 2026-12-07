@@ -5,7 +5,7 @@
  let rows=$state<Row[]>([]); let loading=$state(true); let error=$state('');
  const label:Record<string,string>={pending:'Awaiting confirmation',confirmed:'Confirmed',preparing:'Preparing',on_the_way:'On the way',delivered:'Delivered',cancelled:'Cancelled'};
  async function load(){
-  const u=authStore.user; if(!u){goto('/auth?next=/orders');return;}
+  const u=authStore.user; if(!u){goto('/login?next=/orders');return;}
   try{
    const snap=await getDocs(query(collection(db,'orders'),where('customerId','==',u.uid)));
    rows=snap.docs.map(d=>{const x=d.data();const t=x.createdAt?.toDate?.();return{id:d.id,total:x.total||0,status:x.status||'pending',count:(x.items||[]).reduce((s:number,i:{qty:number})=>s+i.qty,0),when:t?t.toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'}):'',t:t?.getTime?.()||0} as Row&{t:number};}).sort((a:any,b:any)=>b.t-a.t);

@@ -7,7 +7,7 @@
  const idx=$derived(order?Math.max(0,flow.indexOf(order.status)):0);
  onMount(()=>{
   let unsub=()=>{}; const t=setInterval(()=>{ if(!authStore.ready)return; clearInterval(t);
-   if(!authStore.user){goto('/auth?next=/orders/'+page.params.id);return;}
+   if(!authStore.user){goto('/login?next=/orders/'+page.params.id);return;}
    unsub=onSnapshot(doc(db,'orders',page.params.id ?? ''),(s)=>{ if(s.exists()){order=s.data();phase='ready';}else phase='missing'; },()=>{phase='missing';});
   },100);
   return()=>{clearInterval(t);unsub();};

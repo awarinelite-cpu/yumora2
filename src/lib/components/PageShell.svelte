@@ -8,7 +8,7 @@
 </script>
 <svelte:head><title>{title} · Yumora</title><meta name="theme-color" content="#fff9f2"/></svelte:head>
 <div class="page-shell">
-  <header class="page-topbar"><a class="brand" href="/"><span class="brand-mark">y</span><span>yumora<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="icon-button" href="/notifications" aria-label="Notifications"><Bell size={19}/></a><a class="icon-button basket" href="/cart" aria-label="Basket ({cart.count} items)"><ShoppingBag size={19}/>{#if cart.count}<b class="count">{cart.count}</b>{/if}</a><a class="avatar" href={authStore.user?'/profile':'/auth'} aria-label={authStore.user?'Your profile':'Sign in'}>{authStore.initial}</a></div></header>
+  <header class="page-topbar"><a class="brand" href="/"><span class="brand-mark">y</span><span>yumora<span class="brand-dot">.</span></span></a><div class="top-actions"><a class="icon-button" href="/notifications" aria-label="Notifications"><Bell size={19}/></a><a class="icon-button basket" href="/cart" aria-label="Basket ({cart.count} items)"><ShoppingBag size={19}/>{#if cart.count}<b class="count">{cart.count}</b>{/if}</a><a class="avatar" href={authStore.user?'/profile':'/login'} aria-label={authStore.user?'Your profile':'Sign in'}>{authStore.initial}</a></div></header>
   <main class="page-content">{@render children()}</main>
   <nav class="bottom-nav" aria-label="Main navigation">{#each nav as item}<a class:current={active===item.name} href={item.href}><span class="nav-icon"><item.icon size={20}/></span><small>{item.name}</small></a>{/each}</nav>
 </div>

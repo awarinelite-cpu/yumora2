@@ -1,6 +1,6 @@
 import {
   onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword,
-  updateProfile, signOut as fbSignOut, GoogleAuthProvider, signInWithPopup, type User
+  updateProfile, sendPasswordResetEmail, signOut as fbSignOut, GoogleAuthProvider, signInWithPopup, type User
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { auth, db } from '$lib/firebase/client';
@@ -39,13 +39,14 @@ class AuthStore {
     return n ? n[0].toUpperCase() : '·';
   }
 
-  private async ensureProfile(u: User, name?: string) {
+  private async ensureProfile(u: User, name?: string, phone?: string) {
     const ref = doc(db, 'users', u.uid);
     const snap = await getDoc(ref);
     if (!snap.exists()) {
       await setDoc(ref, {
         name: name || u.displayName || '',
         email: u.email || '',
+        phone: phone || '',
         role: 'customer',
         createdAt: serverTimestamp()
       });
@@ -57,16 +58,18 @@ class AuthStore {
     await this.ensureProfile(cred.user).catch(() => {});
   }
 
-  async signUp(email: string, password: string, name: string) {
+  async signUp(email: string, password: string, name: string, phone = '') {
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     if (name) await updateProfile(cred.user, { displayName: name });
-    await this.ensureProfile(cred.user, name).catch(() => {});
+    await this.ensureProfile(cred.user, name, phone).catch(() => {});
   }
 
   async google() {
     const cred = await signInWithPopup(auth, new GoogleAuthProvider());
     await this.ensureProfile(cred.user).catch(() => {});
   }
+
+  async resetPassword(email: string) { await sendPasswordResetEmail(auth, email); }
 
   async signOut() { await fbSignOut(auth); }
 }
@@ -85,6 +88,7 @@ export function authMessage(e: unknown): string {
     'auth/wrong-password': 'Wrong email or password.',
     'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
     'auth/network-request-failed': 'Network problem. Check your connection.',
+    'auth/missing-email': 'Enter your email address first.',
     'auth/popup-closed-by-user': 'Sign-in was cancelled.',
     'auth/operation-not-allowed': 'This sign-in method is not enabled yet in Firebase.',
     'auth/unauthorized-domain': 'This domain is not authorised in Firebase Auth settings.'
